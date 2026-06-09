@@ -1,0 +1,119 @@
+<% query = params.fetch('q', '') %>
+<% region = params.fetch('region', '') %>
+<% field = params.fetch('field', '') %>
+<% funder = params.fetch('funder', '') %>
+<% max_amount = params.fetch('max_amount', '') %>
+<% query_present = !query.to_s.strip.empty? %>
+
+<header class="hero">
+  <div class="hero__copy">
+    <p class="eyebrow">Financiamento para arqueologia no Brasil</p>
+    <h1>Encontre editais, bolsas e chamadas para projetos de patrimônio no Brasil.</h1>
+    <p class="lede">
+      Uma plataforma inicial para arqueólogos buscarem oportunidades de financiamento por tema,
+      instituição, região e orçamento.
+    </p>
+  </div>
+  <div class="hero__stats">
+    <div class="stat-card">
+      <span>Total de editais</span>
+      <strong><%= total_count %></strong>
+    </div>
+    <div class="stat-card">
+      <span>Exibindo</span>
+      <strong><%= filtered_count %></strong>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <% if query_present && provider_errors && !provider_errors.empty? %>
+    <section class="panel search-panel" style="margin-bottom: 16px; border-color: rgba(140, 30, 30, 0.35);">
+      <h2 style="margin-top: 0;">Avisos de integração</h2>
+      <p>Algumas fontes não responderam corretamente. Detalhes:</p>
+      <ul>
+        <% provider_errors.each do |error| %>
+          <li><%= CGI.escapeHTML(error) %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <section class="panel search-panel">
+    <form method="get" action="/" class="search-form">
+      <label>
+        <span>Buscar</span>
+        <input type="search" name="q" value="<%= CGI.escapeHTML(query.to_s) %>" placeholder="arqueologia, patrimônio, museu, trabalho de campo" />
+      </label>
+      <label>
+        <span>Região</span>
+        <input type="text" name="region" value="<%= CGI.escapeHTML(region.to_s) %>" placeholder="Nordeste, Pará, São Paulo" />
+      </label>
+      <label>
+        <span>Área</span>
+        <input type="text" name="field" value="<%= CGI.escapeHTML(field.to_s) %>" placeholder="patrimônio, educação, museu" />
+      </label>
+      <label>
+        <span>Financiador</span>
+        <input type="text" name="funder" value="<%= CGI.escapeHTML(funder.to_s) %>" placeholder="CNPq, CAPES, FAPESP" />
+      </label>
+      <label>
+        <span>Orçamento máximo (R$)</span>
+        <input type="number" name="max_amount" min="0" step="1000" value="<%= CGI.escapeHTML(max_amount.to_s) %>" placeholder="100000" />
+      </label>
+      <div class="search-actions">
+        <button type="submit">Buscar editais</button>
+        <a href="/" class="secondary-link">Limpar filtros</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="results">
+    <% if !query_present %>
+      <div class="empty-state panel">
+        <h2>Digite uma palavra-chave para começar</h2>
+        <p>Os resultados só aparecem depois que você informar um termo de busca, como "arqueologia" ou "edital".</p>
+      </div>
+    <% elsif grants.empty? %>
+      <div class="empty-state panel">
+        <h2>Nenhum resultado ainda</h2>
+        <p>Tente uma busca mais ampla ou remova um dos filtros.</p>
+      </div>
+    <% else %>
+      <% grants.each do |grant| %>
+        <article class="grant-card panel">
+          <div class="grant-card__header">
+            <div>
+              <p class="grant-card__funder"><%= CGI.escapeHTML(grant[:funder]) %></p>
+              <h2><%= CGI.escapeHTML(grant[:title]) %></h2>
+            </div>
+            <div class="grant-card__budget">
+              <span>Até</span>
+              <strong>R$ <%= grant[:amount_brl] %></strong>
+            </div>
+          </div>
+
+          <p class="grant-card__summary"><%= CGI.escapeHTML(grant[:summary]) %></p>
+
+          <div class="grant-card__meta">
+            <span><strong>Região:</strong> <%= CGI.escapeHTML(grant[:region]) %></span>
+            <span><strong>Prazo:</strong> <%= CGI.escapeHTML(grant[:deadline]) %></span>
+            <span><strong>Áreas:</strong> <%= CGI.escapeHTML(grant[:fields].join(', ')) %></span>
+          </div>
+
+          <div class="tag-list">
+            <% grant[:keywords].each do |keyword| %>
+              <span class="tag"><%= CGI.escapeHTML(keyword) %></span>
+            <% end %>
+          </div>
+
+          <% if grant[:url] %>
+            <div class="grant-card__footer">
+              <a href="<%= CGI.escapeHTML(grant[:url]) %>" target="_blank" rel="noreferrer">Abrir oportunidade</a>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    <% end %>
+  </section>
+</main>

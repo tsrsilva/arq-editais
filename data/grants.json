@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Heritage Fieldwork Microgrants for the Brazilian Northeast",
+    "funder": "Regional Heritage Fund",
+    "summary": "Supports short field seasons, site documentation, and community collaboration for archaeology and cultural heritage projects.",
+    "region": "Northeast Brazil",
+    "fields": ["Archaeology", "Heritage", "Community Research"],
+    "keywords": ["fieldwork", "survey", "community engagement", "site recording"],
+    "amount_brl": 45000,
+    "deadline": "2026-09-15",
+    "url": "https://example.org/grants/northeast-heritage"
+  },
+  {
+    "title": "Public Archaeology and Museum Outreach Grant",
+    "funder": "MinC",
+    "summary": "Funds exhibitions, educational programs, and public interpretation for archaeology and museum collections.",
+    "region": "National",
+    "fields": ["Public History", "Museums", "Education"],
+    "keywords": ["outreach", "museum", "exhibition", "education"],
+    "amount_brl": 80000,
+    "deadline": "2026-08-10",
+    "url": "https://example.org/grants/public-archaeology"
+  },
+  {
+    "title": "Brazilian Archaeological Data and Digital Collections Program",
+    "funder": "CNPq",
+    "summary": "Supports digitization, metadata cleanup, and open access tools for archaeological datasets and collections.",
+    "region": "National",
+    "fields": ["Digital Humanities", "Data Management", "Archaeology"],
+    "keywords": ["digital collections", "metadata", "open data", "repository"],
+    "amount_brl": 120000,
+    "deadline": "2026-10-01",
+    "url": "https://example.org/grants/digital-collections"
+  },
+  {
+    "title": "FAPESP Heritage and Landscape Research Seed Grant",
+    "funder": "FAPESP",
+    "summary": "Seed funding for interdisciplinary work on landscapes, settlement patterns, and archaeological conservation.",
+    "region": "São Paulo",
+    "fields": ["Archaeology", "Landscape Studies", "Conservation"],
+    "keywords": ["seed grant", "landscape", "preservation", "interdisciplinary"],
+    "amount_brl": 150000,
+    "deadline": "2026-07-30",
+    "url": "https://example.org/grants/fapesp-heritage"
+  },
+  {
+    "title": "Amazon Basin Indigenous Heritage Collaboration Grant",
+    "funder": "Capes",
+    "summary": "Promotes partnerships with universities and local communities on indigenous heritage, oral history, and field documentation.",
+    "region": "North Brazil",
+    "fields": ["Indigenous Studies", "Archaeology", "Ethnography"],
+    "keywords": ["amazon", "indigenous heritage", "partnership", "documentation"],
+    "amount_brl": 95000,
+    "deadline": "2026-11-20",
+    "url": "https://example.org/grants/amazon-collaboration"
+  }
+]

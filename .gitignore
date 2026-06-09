@@ -1,0 +1,10 @@
+# Arquivos de ambiente locais
+.env
+.env.*
+!.env.example
+
+# Logs locais
+*.log
+
+# Planejamento local (não versionar)
+NEXT_STEPS.local.md
